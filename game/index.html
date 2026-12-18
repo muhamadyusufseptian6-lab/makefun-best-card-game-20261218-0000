@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANTERNFALL — Duel of the Ninth Lantern</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx" width="1280" height="720"></canvas>
+
+  <!-- ======= TABLE ======= -->
+  <section id="table" class="screen hidden">
+    <header id="foe-bar">
+      <div class="portrait foe-portrait"><span class="face">♛</span></div>
+      <div class="hero-info">
+        <div class="hero-name">MADAME CINDER <span class="hero-title">· Keeper of the Ninth Lantern</span></div>
+        <div class="hp-row"><span class="hp-heart">♥</span><div class="hp-track"><div id="foe-hp-fill" class="hp-fill foe"></div></div><span id="foe-hp" class="hp-num">20</span>
+        <span class="ember-label">EMBER</span><span id="foe-ember" class="pips"></span></div>
+      </div>
+      <div id="intent"><span class="intent-tag">HER INTENT</span><span id="intent-text">She is watching your lanes…</span></div>
+      <div id="round-box"><div id="round-label">ROUND 1</div><div id="score-pips" title="Lanterns lit">🏮 ○ ○ ○</div></div>
+    </header>
+
+    <div id="foe-hand" aria-label="Opponent hand"></div>
+    <div id="foe-board" class="board-row"></div>
+
+    <div id="midline">
+      <div id="log">Your move. Play a card, then strike.</div>
+      <div id="resonance" title="Play two cards of one house in a turn">RESONANCE <span id="resonance-pips">○ ○</span></div>
+      <button id="wager-btn" title="Bet 2 life: deal 5+ damage this turn to draw 2 and gain 2 ember">🏮 WAGER 2♥</button>
+      <button id="burn-btn" title="Burn a hand card for +1 ember this turn (B)">🔥 BURN</button>
+      <button id="end-btn">STRIKE ⚔ END TURN</button>
+    </div>
+
+    <div id="my-board" class="board-row"></div>
+
+    <footer id="my-bar">
+      <div class="portrait my-portrait"><span class="face">✦</span></div>
+      <div class="hero-info">
+        <div class="hero-name">YOU <span class="hero-title">· the Lantern Thief</span></div>
+        <div class="hp-row"><span class="hp-heart">♥</span><div class="hp-track"><div id="my-hp-fill" class="hp-fill mine"></div></div><span id="my-hp" class="hp-num">20</span>
+        <span class="ember-label">EMBER</span><span id="my-ember" class="pips"></span></div>
+      </div>
+      <div id="deck-box">DECK <b id="deck-count">18</b> · DISCARD <b id="discard-count">0</b></div>
+      <div id="hint">Click card → lane · 1–6 · Q W E · Space = strike</div>
+      <button id="mute-btn" title="Sound (M)">♪</button>
+    </footer>
+
+    <div id="my-hand" aria-label="Your hand"></div>
+    <div id="draft" class="hidden">
+      <h2>🏮 THE LANTERN OFFERS — draft one card</h2>
+      <div id="draft-cards"></div>
+    </div>
+  </section>
+
+  <!-- ======= TITLE ======= -->
+  <section id="title" class="screen">
+    <div id="title-cards"></div>
+    <div id="title-main">
+      <div id="title-kicker">A DUEL OF HOUSES · EMBER ▲ · TIDE ● · THORN ◆ · STAR ★</div>
+      <h1>LANTERN<span>FALL</span></h1>
+      <div id="title-sub">Duel of the Ninth Lantern — outplay Madame Cinder before her lanterns go dark… or yours do.</div>
+      <button id="play-btn">▶ &nbsp;LIGHT THE LANTERNS — PLAY</button>
+      <div id="title-keys">Mouse + keyboard · 1–6 pick a card · Q W E choose a lane · Space strikes · B burns · M mutes</div>
+    </div>
+    <aside id="systems">
+      <h3>SIX SYSTEMS, ONE TABLE</h3>
+      <ol>
+        <li><b>House triangle</b> — ▲ burns ◆, ◆ drinks ●, ● douses ▲. Weakness = double damage.</li>
+        <li><b>Three lanes</b> — every card strikes the lane opposite. Empty lane? It hits the hero.</li>
+        <li><b>Resonance</b> — two cards of one house in a turn grow +1/+1.</li>
+        <li><b>Burn &amp; wager</b> — torch a card for ember, or bet 2♥ on a 5-damage turn.</li>
+        <li><b>Read her intent</b> — Madame Cinder telegraphs her next play. Counter it.</li>
+        <li><b>Lantern draft</b> — every 3 rounds, draft 1 of 3 into your deck.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- ======= END ======= -->
+  <section id="end" class="screen hidden">
+    <div id="end-lanterns">🏮 🏮 🏮 🏮 🏮 🏮 🏮 🏮 🏮</div>
+    <h1 id="end-title">VICTORY</h1>
+    <div id="end-line">All nine lanterns burn for you.</div>
+    <div id="end-stats"></div>
+    <button id="again-btn">↻ &nbsp;DUEL AGAIN</button>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
